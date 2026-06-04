@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Flip</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #f4f4f4;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    .coin {
+        width: 120px;
+        height: 120px;
+        margin: 20px auto;
+        border-radius: 50%;
+        background: gold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 42px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .flip {
+        animation: spin 1s linear;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotateX(0deg);
+        }
+        to {
+            transform: rotateX(720deg);
+        }
+    }
+    .zoomIn {
+        animation: zoomIn 1s ease;
+    }
+    @keyframes zoomIn {
+        from {
+            transform: scale(0.5s);
+        }
+        to {
+            transform: scale(1s);
+        }
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background: #007bff;
+        color: white;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Coin Flip</h1>
+    <p>Click the button to flip the coin</p>
+
+    <div class="coin" id="coin">?</div>
+
+    <button id="flipBtn">Flip Coin</button>
+
+    <div class="result" id="result">Ready to flip!</div>
+</div>
+
+<script>
+    const coin = document.getElementById("coin");
+    const result = document.getElementById("result");
+    const button = document.getElementById("flipBtn");
+
+    button.addEventListener("click", () => {
+        button.disabled = true;
+
+        // Show ? while rotating
+        coin.textContent = "?";
+
+        // Restart animation
+        coin.classList.remove("flip");
+        void coin.offsetWidth;
+        coin.classList.add("flip");
+
+        // Random result
+        const flipResult = Math.random() < 0.5 ? "Heads" : "Tails";
+
+        setTimeout(() => {
+            // Show result on coin after rotation
+            coin.textContent = flipResult === "Heads" ? "H" : "T";
+            result.textContent = `Result: ${flipResult}`;
+
+            coin.classList.remove("flip");
+            button.disabled = false;
+        }, 1000); // matches animation duration
+    });
+</script>
+
+</body>
+</html>
